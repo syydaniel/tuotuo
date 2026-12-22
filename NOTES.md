@@ -2,7 +2,7 @@
 抽象 Mac desktop pet + DMG + 60 s promo. Design thinking in DESIGN.md. Deliverables in 发布包/.
 
 ## App
-web/ is the whole pet: pet.js (engine, 21 word acts + interactions), sound.js (WebAudio synth), lines.js (all text), host.js (WKWebView bridge / browser dev mode), index.html.
+web/ is the whole pet: pet.js (engine, 25 word acts + interactions), sound.js (WebAudio synth), lines.js (all text), host.js (WKWebView bridge / browser dev mode), index.html.
 Browser dev mode: preview "tuotuo" (video/rec_server.py, port 7812) -> http://localhost:7812/web/index.html (fake desktop + act buttons).
 Contact sheets: web/sheet.html?act=<id>&t=... via `python3 web/_sheets/shot.py name "<query>"`.
 app/build.sh -> app/build/坨坨.app (universal, macOS 11+, ad-hoc). dist: `../.venv/bin/dmgbuild -s dmg_settings.py "坨坨" Tuotuo-1.0-mac.dmg` (run in dist/).

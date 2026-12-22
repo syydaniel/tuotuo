@@ -1,44 +1,58 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Tuotuo icon"></p>
+# Tuotuo
 
-<h1 align="center">Tuotuo (坨坨)</h1>
-<p align="center"><b>An absurdist macOS desktop pet that takes Chinese internet slang literally</b></p>
-
-<p align="center">
-  <img src="docs/montage.gif" width="260" alt="Slang acted out literally">
-  &nbsp;
-  <img src="docs/feed.gif" width="260" alt="Feeding it a 'final version' thesis">
-</p>
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/tuotuo-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/tuotuo-light.svg" width="100%" alt="坨坨：把网络热词当真的 Mac 桌宠"></picture>
+<!-- /series:head -->
 
 [中文](README.md)
 
-Tuotuo is a doodle-style jelly blob ("一坨", *a blob*) that lives on your Dock. Click it and it acts out a piece of Chinese internet slang *literally*: 摸鱼 ("touching fish", slacking off) turns it into a fish, 内卷 ("involution") rolls it into a swiss roll, 蚌埠住了 ("can't hold it", a pun on a clam) turns it into a laughing clam. There are 25 of them.
+Other people keep a cat on their desktop. I keep a blob.
 
-It also reverses the pet/owner relationship: leave your cursor on it and it pats *your cursor*; it throws a ball for *you* to fetch. Drag any file onto it and it tastes it (animation only, the file is untouched); files named "final version" get spat out. The quit button dodges you twice.
+<p align="center">
+  <img src="docs/montage.gif" width="300" alt="Tuotuo acting out four slang words">
+  &nbsp;
+  <img src="docs/feed.gif" width="300" alt="Tuotuo spits out a thesis called final version">
+</p>
+
+Click it and it acts out a piece of Chinese internet slang, always literally. The word for slacking off is 摸鱼, "touching fish", so it turns into a fish and swims away. 内卷, the rat race, means "rolling inward", and it rolls itself into a Swiss roll. It knows twenty-five of these.
+
+It also eats files. Drop one on it and it has a chew. Anything with "final version" in the name gets spat out, because nobody believes that. It's only acting, and your file stays where it was.
 
 ## Download
 
-Grab `Tuotuo-1.0-mac.dmg` from [Releases](../../releases/latest). macOS 11+, Apple silicon and Intel.
+Get `Tuotuo-1.0-mac.dmg` from [Releases](../../releases/latest). It runs on macOS 11 and later, on Apple silicon and Intel. Everything it says is in Chinese.
 
-The app is not notarized, so macOS blocks the first launch: open System Settings > Privacy & Security, scroll down and click "Open Anyway", or run
+The first time, macOS will refuse to open it, because I don't pay for an Apple developer certificate. Go to System Settings, Privacy & Security, scroll down and click "Open Anyway". Or run this:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/坨坨.app
 ```
 
-## Privacy
+## Other things to try
 
-Tuotuo reads only the cursor position, the frames of on-screen windows (not their titles or contents), the clock and the battery level. It needs no permissions, never reads the keyboard, never goes online and never touches your files. Idle CPU is about 6%.
+- Rest your cursor on it. It reaches out and pats the cursor.
+- Pick it up and throw it at a wall.
+- Leave it alone for a while and it tosses you a ball to fetch.
+- Try to quit. The button dodges you twice.
 
-## Build
+It can see where your cursor is, where the window edges are, the time and the battery level. That's all. It doesn't read what's in your windows or what you type, never goes online, and asks for no permissions. It uses about 6% of one CPU when idle.
+
+## Build it
 
 ```bash
-cd app && ./build.sh                                          # app/build/坨坨.app, universal, ad-hoc signed
-cd dist && dmgbuild -s dmg_settings.py "坨坨" Tuotuo-1.0-mac.dmg  # needs: pip install dmgbuild
-python3 -m http.server 8000 -d web                            # browser dev mode with a fake desktop
+(cd app && ./build.sh)                 # makes app/build/坨坨.app
+pip install dmgbuild
+(cd dist && dmgbuild -s dmg_settings.py "坨坨" Tuotuo-1.0-mac.dmg)
 ```
 
-The pet is plain HTML5 canvas (`web/pet.js`, one `def(...)` per slang act, lines in `web/lines.js`) hosted in a transparent full-screen `WKWebView` panel (`app/Sources/main.swift`) that only accepts the mouse where the pet is. `video/` holds the author's local pipeline for the promo video.
+To work on the pet itself you only need a browser. This opens it on a fake desktop, with a button for each act:
+
+```bash
+python3 -m http.server 8000 -d web
+```
+
+The acts are in [`web/pet.js`](web/pet.js), one `def(...)` each, and the lines are in [`web/lines.js`](web/lines.js). `video/` has the scripts for the promo. They have paths from my own machine in them, so they won't run on yours.
 
 ## License
 
-Code: [MIT](LICENSE). Bundled font ZCOOL KuaiLe: [SIL OFL 1.1](web/OFL.txt).
+[MIT](LICENSE). The font is ZCOOL KuaiLe, [SIL OFL 1.1](web/OFL.txt).
